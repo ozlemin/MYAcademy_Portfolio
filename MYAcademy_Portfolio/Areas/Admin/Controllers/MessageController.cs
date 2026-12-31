@@ -11,13 +11,11 @@ public class MessageController(PortfolioContext context) : Controller
 {
     public IActionResult Index() => RedirectToAction(nameof(MessageList));
 
-    // Mesaj listesi, arama ve filtreleme
     [HttpGet]
     public IActionResult MessageList(string? search, string? filter)
     {
         var query = context.Messages.AsNoTracking().AsQueryable();
 
-        // Arama işlemi
         if (!string.IsNullOrWhiteSpace(search))
         {
             var s = search.Trim();
@@ -31,7 +29,6 @@ public class MessageController(PortfolioContext context) : Controller
             ViewBag.CurrentSearch = s;
         }
 
-        // Okundu / okunmadı filtreleme
         if (filter == "unread")
         {
             query = query.Where(x => !x.IsRead);
@@ -47,12 +44,10 @@ public class MessageController(PortfolioContext context) : Controller
             ViewBag.CurrentFilter = "all";
         }
 
-        // Mesaj istatistikleri
         ViewBag.TotalCount = context.Messages.Count();
         ViewBag.UnreadCount = context.Messages.Count(x => !x.IsRead);
         ViewBag.ReadCount = context.Messages.Count(x => x.IsRead);
 
-        // En yeni mesaj en üstte
         var values = query
             .OrderByDescending(x => x.SendDate)
             .ToList();
@@ -114,7 +109,6 @@ public class MessageController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(MessageList));
     }
 
-    // Okundu / okunmadı durumunu değiştir
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult ToggleReadStatus(int id)
@@ -138,7 +132,6 @@ public class MessageController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(MessageList));
     }
 
-    // Mesajı sil
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteMessage(int id)

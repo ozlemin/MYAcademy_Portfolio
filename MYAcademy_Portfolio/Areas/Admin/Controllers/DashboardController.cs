@@ -12,7 +12,6 @@ public class DashboardController(PortfolioContext context) : Controller
     {
         var model = new DashboardViewModel
         {
-            // Sayısal İstatistikler
             TotalProjectCount = context.Projects.Count(),
             ActiveProjectCount = context.Projects.Count(x => x.IsActive),
             TotalSkillCount = context.Skills.Count(),
@@ -23,14 +22,12 @@ public class DashboardController(PortfolioContext context) : Controller
             ExperienceCount = context.Experiences.Count(),
             EducationCount = context.Educations.Count(),
 
-            // Son 5 Mesaj
             LatestMessages = context.Messages
                 .AsNoTracking()
                 .OrderByDescending(x => x.SendDate)
                 .Take(5)
                 .ToList(),
 
-            // Son 4 Proje
             LatestProjects = context.Projects
                 .AsNoTracking()
                 .Include(x => x.Category)
@@ -38,7 +35,6 @@ public class DashboardController(PortfolioContext context) : Controller
                 .Take(4)
                 .ToList(),
 
-            // Kategoriye göre proje dağılımı
             CategoryProjectCounts = context.Categories
                 .AsNoTracking()
                 .Include(c => c.Projects)

@@ -11,7 +11,6 @@ public class CategoryController(PortfolioContext context) : Controller
 {
     public IActionResult Index() => RedirectToAction(nameof(CategoryList));
 
-    // Kategori listesi
     public IActionResult CategoryList()
     {
         var values = context.Categories
@@ -22,14 +21,12 @@ public class CategoryController(PortfolioContext context) : Controller
         return View(values);
     }
 
-    // Yeni kategori ekleme sayfası
     [HttpGet]
     public IActionResult CreateCategory()
     {
         return View();
     }
 
-    // Yeni kategori kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult CreateCategory(Category item)
@@ -45,7 +42,6 @@ public class CategoryController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(CategoryList));
     }
 
-    // Kategori düzenleme sayfası
     [HttpGet]
     public IActionResult EditCategory(int id)
     {
@@ -57,7 +53,6 @@ public class CategoryController(PortfolioContext context) : Controller
         return View(item);
     }
 
-    // Kategori güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult EditCategory(int id, Category item)
@@ -82,7 +77,6 @@ public class CategoryController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(CategoryList));
     }
 
-    // Kategori silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteCategory(int id)

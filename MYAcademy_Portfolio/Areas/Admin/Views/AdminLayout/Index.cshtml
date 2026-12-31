@@ -385,7 +385,6 @@
 
 <body>
 
-    <!-- ==================== SIDEBAR ==================== -->
     <aside id="sidebar-wrapper">
         <a href="/Admin/Experience/ExperienceList" class="sidebar-brand">
             <div class="brand-mark">Ö</div>
@@ -441,10 +440,8 @@
 
     <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
-    <!-- ==================== MAIN ==================== -->
     <div id="main-content-wrapper">
 
-        <!-- NAVBAR -->
         <header class="admin-navbar">
             <div class="d-flex align-items-center gap-3">
                 <button type="button" class="nav-icon-btn d-lg-none" onclick="toggleSidebar()" aria-label="Menü">
@@ -460,7 +457,6 @@
                     <i class="bi bi-envelope"></i>
                 </a>
 
-                <!-- User Dropdown (Hover Desteği ve Güvenli Köprü ile) -->
                 <div class="dropdown">
                     <button class="nav-user-btn" data-bs-toggle="dropdown" aria-expanded="false" type="button">
                         <div class="user-avatar">ÖB</div>
@@ -477,7 +473,6 @@
             </div>
         </header>
 
-        <!-- BREADCRUMB / URL (Otomatik Tek Başlık) -->
         <div class="page-header">
             <h1>@pageTitle</h1>
             <nav aria-label="breadcrumb">
@@ -498,12 +493,10 @@
             </nav>
         </div>
 
-        <!-- CONTENT -->
         <main class="main-body-container">
             @RenderBody()
         </main>
 
-        <!-- FOOTER -->
         <footer class="admin-footer">
             <span>© @DateTime.Now.Year Özlem Bozkurt — Tüm hakları saklıdır.</span>
             <span>v1.0</span>

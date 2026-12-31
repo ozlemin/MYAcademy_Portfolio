@@ -1,6 +1,5 @@
 @model List<MYAcademy_Portfolio.Entities.Project>
 
-<!-- Portfolio Projects Section -->
 <section id="projects">
     <div class="container">
         <div class="text-center mb-4 reveal-on-scroll">
@@ -24,7 +23,6 @@
                 .Distinct()
                 .ToList();
 
-            <!-- Category Filter Buttons -->
             <div class="d-flex justify-content-center flex-wrap gap-2 mb-5 reveal-on-scroll" id="projectFilterGroup">
                 <button class="filter-btn active" data-filter="all">Tümü</button>
                 @foreach (var cat in categories)
@@ -34,7 +32,6 @@
                 }
             </div>
 
-            <!-- Project Cards Grid -->
             <div class="row g-4" id="projectGrid">
                 @foreach (var item in Model)
                 {
@@ -44,14 +41,12 @@
                     <div class="col-lg-4 col-md-6 project-item" data-category="@catSlug">
                         <div class="project-card reveal-on-scroll h-100 d-flex flex-column">
 
-                            <!-- Project Image -->
                             <div class="project-thumb" style="width:100%; aspect-ratio:16/9; overflow:hidden; background-color: #f1f5f9;">
                                 <img src="@(string.IsNullOrEmpty(item.CoverImageUrl) ? "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80" : item.CoverImageUrl)"
                                      alt="@item.Title"
                                      style="width:100%; height:100%; object-fit:cover; display:block;" />
                             </div>
 
-                            <!-- Project Content -->
                             <div class="project-body d-flex flex-column flex-grow-1">
                                 <span class="project-category-badge align-self-start">@catName</span>
 
@@ -59,7 +54,6 @@
 
                                 <p class="project-desc flex-grow-1">@item.Description</p>
 
-                                <!-- Project Links -->
                                 <div class="project-footer mt-auto pt-3 border-top">
                                     @if (!string.IsNullOrEmpty(item.GitHubUrl))
                                     {

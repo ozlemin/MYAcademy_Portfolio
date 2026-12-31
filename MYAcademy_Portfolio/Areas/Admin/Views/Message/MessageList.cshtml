@@ -201,12 +201,10 @@
             </div>
         }
 
-        <!-- Sayfa Başlığı -->
         <div class="mb-4">
         
         </div>
 
-        <!-- Filtreleme -->
         <div class="filter-tabs mb-4">
 
             <a asp-area="Admin"
@@ -244,7 +242,6 @@
 
         </div>
 
-        <!-- Arama -->
         <form method="get"
               asp-area="Admin"
               asp-controller="Message"
@@ -272,7 +269,6 @@
 
         </form>
 
-        <!-- Mesaj Tablosu -->
         @if (Model == null || !Model.Any())
         {
             <div class="empty-state">
@@ -358,7 +354,6 @@
                                 <td>
                                     <div class="d-flex justify-content-center gap-2">
 
-                                        <!-- Mesaj Detayı -->
                                         <button type="button"
                                                 class="btn btn-soft btn-sm"
                                                 onclick="openMessageModal(@item.MessageId)"
@@ -368,7 +363,6 @@
                                             Aç
                                         </button>
 
-                                        <!-- Okundu / Okunmadı -->
                                         <form asp-area="Admin"
                                               asp-controller="Message"
                                               asp-action="ToggleReadStatus"
@@ -385,7 +379,6 @@
                                             </button>
                                         </form>
 
-                                        <!-- Mesaj Silme -->
                                         <form asp-area="Admin"
                                               asp-controller="Message"
                                               asp-action="DeleteMessage"
@@ -419,7 +412,6 @@
     </div>
 </div>
 
-<!-- MESAJ DETAY MODALI -->
 <div class="modal fade"
      id="messageModal"
      tabindex="-1"
@@ -512,7 +504,6 @@
 
     <script>
 
-        // Mesaj detayını getir
         function openMessageModal(id) {
 
             fetch('/Admin/Message/GetMessageDetail/' + id)
@@ -553,7 +544,6 @@
                     document.getElementById('modalDetail').innerText =
                         data.detail;
 
-                    // Okundu durumunu listede güncelle
                     const statusBadge =
                         document.getElementById('status-badge-' + id);
 
@@ -565,7 +555,6 @@
                             '<i class="bi bi-envelope-open me-1"></i> Okundu';
                     }
 
-                    // Modalı aç
                     const modalElement =
                         document.getElementById('messageModal');
 
@@ -590,7 +579,6 @@
 
         }
 
-        // Mesaj silme onayı
         document.querySelectorAll('.btn-delete-confirm').forEach(btn => {
 
             btn.addEventListener('click', function () {

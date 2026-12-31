@@ -20,7 +20,6 @@ public class ProjectController(
 
     public IActionResult Index() => RedirectToAction(nameof(ProjectList));
 
-    // Proje listesi
     public IActionResult ProjectList()
     {
         var values = context.Projects
@@ -32,7 +31,6 @@ public class ProjectController(
         return View(values);
     }
 
-    // Kategorileri dropdown için hazırlama
     private void LoadCategories()
     {
         ViewBag.Categories = new SelectList(
@@ -44,7 +42,6 @@ public class ProjectController(
             "CategoryName");
     }
 
-    // Görsel yükleme
     private string? UploadImage(IFormFile? file)
     {
         if (file == null || file.Length == 0)
@@ -75,7 +72,6 @@ public class ProjectController(
         return "/" + ImageFolder + "/" + fileName;
     }
 
-    // Yüklenen eski görseli silme
     private void DeleteImage(string? imageUrl)
     {
         if (string.IsNullOrWhiteSpace(imageUrl))
@@ -93,7 +89,6 @@ public class ProjectController(
             System.IO.File.Delete(filePath);
     }
 
-    // Yeni proje ekleme sayfası
     [HttpGet]
     public IActionResult CreateProject()
     {
@@ -101,7 +96,6 @@ public class ProjectController(
         return View();
     }
 
-    // Yeni proje kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult CreateProject(
@@ -121,6 +115,7 @@ public class ProjectController(
 
         try
         {
+            item.GitHubUrl = item.GitHubUrl?.Trim() ?? "";
             item.CoverImageUrl = UploadImage(coverImage) ?? "";
 
             context.Projects.Add(item);
@@ -138,7 +133,6 @@ public class ProjectController(
         }
     }
 
-    // Proje güncelleme sayfası
     [HttpGet]
     public IActionResult UpdateProject(int id)
     {
@@ -151,7 +145,6 @@ public class ProjectController(
         return View(item);
     }
 
-    // Proje güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult UpdateProject(
@@ -191,7 +184,7 @@ public class ProjectController(
 
             existing.Title = item.Title;
             existing.Description = item.Description;
-            existing.GitHubUrl = item.GitHubUrl;
+            existing.GitHubUrl = item.GitHubUrl?.Trim() ?? "";
             existing.CategoryId = item.CategoryId;
             existing.IsActive = item.IsActive;
 
@@ -209,7 +202,6 @@ public class ProjectController(
         }
     }
 
-    // Proje silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteProject(int id)

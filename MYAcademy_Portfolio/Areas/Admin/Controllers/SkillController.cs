@@ -13,7 +13,6 @@ public class SkillController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(SkillList));
     }
 
-    // Yetenekleri listeleme
     public IActionResult SkillList()
     {
         var values = context.Skills
@@ -24,14 +23,12 @@ public class SkillController(PortfolioContext context) : Controller
         return View(values);
     }
 
-    // Yeni yetenek ekleme sayfası
     [HttpGet]
     public IActionResult CreateSkill()
     {
         return View();
     }
 
-    // Yeni yetenek kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult CreateSkill(
@@ -48,7 +45,6 @@ public class SkillController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(SkillList));
     }
 
-    // Yetenek düzenleme sayfası
     [HttpGet]
     public IActionResult EditSkill(int id)
     {
@@ -60,7 +56,6 @@ public class SkillController(PortfolioContext context) : Controller
         return View(item);
     }
 
-    // Yetenek güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult EditSkill(
@@ -90,7 +85,6 @@ public class SkillController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(SkillList));
     }
 
-    // Yetenek silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteSkill(int id)

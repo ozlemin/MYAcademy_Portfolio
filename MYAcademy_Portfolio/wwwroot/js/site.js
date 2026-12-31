@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    // 1. Navbar Scroll Efekti ve Başa Dön Butonu
+    // Navbar Scroll Efekti ve Başa Dön Butonu
     var navbar = document.getElementById('mainNavbar');
     var scrollTopBtn = document.getElementById('scrollToTopBtn');
 
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // 3. Proje Kategori Filtreleme
+    // Proje Kategori Filtreleme
     var filterButtons = document.querySelectorAll('#projectFilterGroup .filter-btn');
     var projectItems = document.querySelectorAll('.project-item');
 
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 4. Scroll Reveal
+    // Scroll Reveal
     var revealElements = document.querySelectorAll('.reveal-on-scroll');
     if ('IntersectionObserver' in window) {
         var observer = new IntersectionObserver(function (entries) {

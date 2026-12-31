@@ -16,7 +16,6 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers
             _context = context;
         }
 
-        // Deneyim Listesi
         public IActionResult ExperienceList()
         {
             var values = _context.Experiences
@@ -26,14 +25,12 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers
             return View(values);
         }
 
-        // Yeni Deneyim Ekleme - GET
         [HttpGet]
         public IActionResult CreateExperience()
         {
             return View();
         }
 
-        // Yeni Deneyim Ekleme - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult CreateExperience(Experience experience)
@@ -51,7 +48,6 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers
             return RedirectToAction("ExperienceList");
         }
 
-        // Deneyim Silme
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult DeleteExperience(int id)
@@ -72,7 +68,6 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers
             return RedirectToAction("ExperienceList");
         }
 
-        // Deneyim Güncelleme - GET
         [HttpGet]
         public IActionResult UpdateExperience(int id)
         {
@@ -86,7 +81,6 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers
             return View(value);
         }
 
-        // Deneyim Güncelleme - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult UpdateExperience(Experience experience)

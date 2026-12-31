@@ -145,7 +145,6 @@
             <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
 
             <div class="row g-4">
-                <!-- Pozisyon -->
                 <div class="col-md-6">
                     <label asp-for="Title" class="form-label">Pozisyon / Ünvan <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -155,7 +154,6 @@
                     <span asp-validation-for="Title"></span>
                 </div>
 
-                <!-- Şirket -->
                 <div class="col-md-6">
                     <label asp-for="CompanyName" class="form-label">Şirket Adı <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -165,7 +163,6 @@
                     <span asp-validation-for="CompanyName"></span>
                 </div>
 
-                <!-- Alt Başlık -->
                 <div class="col-md-6">
                     <label asp-for="SideTitle" class="form-label">Alt Başlık</label>
                     <div class="input-icon-wrap">
@@ -175,7 +172,6 @@
                     <span asp-validation-for="SideTitle"></span>
                 </div>
 
-                <!-- Süre -->
                 <div class="col-md-6">
                     <label asp-for="Duration" class="form-label">Süre / Tarih Aralığı <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -185,7 +181,6 @@
                     <span asp-validation-for="Duration"></span>
                 </div>
 
-                <!-- Çalışma Tipi -->
                 <div class="col-md-6">
                     <label asp-for="WorkType" class="form-label">Çalışma Tipi <span class="req">*</span></label>
                     <div class="input-icon-wrap">
@@ -201,7 +196,6 @@
                     <span asp-validation-for="WorkType"></span>
                 </div>
 
-                <!-- Portfolyoda Göster -->
                 <div class="col-md-6">
                     <label class="form-label">Proje Görünürlüğü</label>
                     <div class="status-box">
@@ -221,7 +215,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- Açıklama -->
                 <div class="col-12">
                     <label asp-for="Description" class="form-label">Açıklama <span class="req">*</span></label>
                     <textarea asp-for="Description" class="form-control" rows="5"

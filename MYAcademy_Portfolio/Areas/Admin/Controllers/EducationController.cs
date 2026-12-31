@@ -9,7 +9,6 @@ namespace MYAcademy_Portfolio.Areas.Admin.Controllers;
 [Area("Admin")]
 public class EducationController(PortfolioContext context) : Controller
 {
-    // Eğitimleri listeleme
     public IActionResult Index()
     {
         var values = context.Educations
@@ -20,14 +19,12 @@ public class EducationController(PortfolioContext context) : Controller
         return View(values);
     }
 
-    // Yeni eğitim ekleme sayfası
     [HttpGet]
     public IActionResult Create()
     {
         return View();
     }
 
-    // Yeni eğitim kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Create([Bind("Title,SubTitle,Description,Duration,IsActive")] Education item)
@@ -43,7 +40,6 @@ public class EducationController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Eğitim düzenleme sayfası
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -55,7 +51,6 @@ public class EducationController(PortfolioContext context) : Controller
         return View(item);
     }
 
-    // Eğitim güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id, [Bind("Title,SubTitle,Description,Duration,IsActive")] Education item)
@@ -84,7 +79,6 @@ public class EducationController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Eğitim silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Delete(int id)

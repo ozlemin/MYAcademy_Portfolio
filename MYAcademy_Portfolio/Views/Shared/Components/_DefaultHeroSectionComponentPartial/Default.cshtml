@@ -1,8 +1,6 @@
-  <!-- Hero Section -->
     <section id="home">
         <div class="container">
             <div class="row align-items-center g-5">
-                <!-- Left Content -->
                 <div class="col-lg-7 reveal-on-scroll">
                     <div class="hero-badge">
                          @ViewBag.v1
@@ -27,7 +25,6 @@
                         </a>
                     </div>
 
-                    <!-- Social Links -->
                     <div class="d-flex align-items-center gap-2 pt-2">
                         <span class="text-secondary small fw-medium me-2">Bağlantılar:</span>
                     <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub Profilim">
@@ -39,10 +36,8 @@
                     </div>
                 </div>
 
-                <!-- Right Visual with Portrait & Floating Badges -->
                 <div class="col-lg-5 reveal-on-scroll">
                     <div class="hero-image-wrapper">
-                        <!-- Floating badge top left -->
                         <div class="floating-card float-top-left">
                             <div class="float-icon-box bg-icon-purple">
                                 <i class="bi bi-code-slash"></i>
@@ -53,12 +48,10 @@
                             </div>
                         </div>
 
-                        <!-- Main Portrait -->
                         <div class="hero-image-frame">
                             <img src="@(string.IsNullOrEmpty(ViewBag.v4) ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" : ViewBag.v4)" alt="Özlem Bozkurt - Bilgisayar Programcısı" loading="lazy">
                         </div>
 
-                        <!-- Floating badge bottom right -->
                         <div class="floating-card float-bottom-right">
                             <div class="float-icon-box bg-icon-mint">
                                 <i class="bi bi-laptop"></i>

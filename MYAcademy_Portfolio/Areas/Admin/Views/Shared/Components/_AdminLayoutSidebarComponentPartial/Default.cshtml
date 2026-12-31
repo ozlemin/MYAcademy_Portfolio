@@ -4,7 +4,6 @@
 
 <aside id="sidebar-wrapper" aria-label="Ana Yönetim Gezintisi" class="d-flex flex-column justify-content-between">
     <div>
-        <!-- Brand Header -->
         <div class="sidebar-brand d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center gap-2">
                 <div class="brand-mark">Ö</div>
@@ -15,16 +14,13 @@
             </div>
         </div>
 
-        <!-- Scrollable Nav Groups -->
         <div class="sidebar-nav-scroll">
-            <!-- GENEL -->
             <div class="nav-group-title">Genel</div>
             <a href="/Admin/Dashboard" class="sidebar-link @(currentController == "Dashboard" ? "active" : "")">
                 <i class="bi bi-speedometer2"></i>
                 <span>Dashboard</span>
             </a>
 
-            <!-- İÇERİK -->
             <div class="nav-group-title">İçerik</div>
             <a href="/Admin/About/AboutList" class="sidebar-link @(currentController == "About" ? "active" : "")">
                 <i class="bi bi-person"></i>
@@ -51,7 +47,6 @@
                 <span>Projeler</span>
             </a>
 
-            <!-- İLETİŞİM & SİSTEM -->
             <div class="nav-group-title">İletişim & Sistem</div>
             <a href="/Admin/Message/MessageList" class="sidebar-link @(currentController == "Message" ? "active" : "")">
                 <i class="bi bi-envelope"></i>
@@ -64,7 +59,6 @@
         </div>
     </div>
 
-    <!-- Admin Identity Bar at the Bottom with Dropdown -->
     <div class="sidebar-user-card mb-3 position-relative dropdown profile-dropdown-wrap">
         <a href="#" class="d-flex align-items-center gap-2 text-decoration-none w-100 dropdown-toggle shadow-none border-0" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
             <div class="sidebar-user-avatar">ÖB</div>

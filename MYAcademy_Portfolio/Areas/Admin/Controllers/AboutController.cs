@@ -14,7 +14,6 @@ public class AboutController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(AboutList));
     }
 
-    // Hakkımda bilgilerini listeleme
     public IActionResult AboutList()
     {
         var values = context.Abouts
@@ -25,7 +24,6 @@ public class AboutController(PortfolioContext context) : Controller
         return View(values);
     }
 
-    // Yeni hakkımda bilgisi ekleme sayfası
     [HttpGet]
     public IActionResult CreateAbout()
     {
@@ -35,7 +33,6 @@ public class AboutController(PortfolioContext context) : Controller
         return View();
     }
 
-    // Yeni hakkımda bilgisi kaydetme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult CreateAbout(
@@ -56,7 +53,6 @@ public class AboutController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(AboutList));
     }
 
-    // Hakkımda bilgisi düzenleme sayfası
     [HttpGet]
     public IActionResult EditAbout(int id)
     {
@@ -68,7 +64,6 @@ public class AboutController(PortfolioContext context) : Controller
         return View(item);
     }
 
-    // Hakkımda bilgisi güncelleme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult EditAbout(
@@ -102,7 +97,6 @@ public class AboutController(PortfolioContext context) : Controller
         return RedirectToAction(nameof(AboutList));
     }
 
-    // Hakkımda bilgisi silme
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteAbout(int id)
